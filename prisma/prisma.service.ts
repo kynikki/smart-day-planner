@@ -1,0 +1,18 @@
+import { Injectable, OnModuleInit, OnModuleDestroy} from '@nestjs/common';
+import { PrismaClient } from '@prisma/client';
+
+@Injectable()
+export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy { 
+
+  constructor() {
+    super(); // Call the constructor of the PrismaClient
+  }
+    
+  async onModuleInit() { // Lifecycle hook that is called when the module is initialized
+    await this.$connect(); // Connect to the database when the module is initialized
+  }
+
+  async onModuleDestroy() {
+    await this.$disconnect(); // Disconnect from the database when the module is destroyed
+  }
+}
