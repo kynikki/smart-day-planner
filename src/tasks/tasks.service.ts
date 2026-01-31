@@ -21,22 +21,36 @@ export class TasksService {
   }
 
   async findTasksForToday() {
-    const startOfDay = new Date();
-    startOfDay.setHours(0, 0, 0, 0);
-
-    const endOfDay = new Date();
-    endOfDay.setHours(23, 59, 59, 999);
-
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+    
     return this.prisma.task.findMany({
       where: {
         dueDate: {
-          gte: startOfDay,
-          lte: endOfDay
+          gte: start,
+          lte: end
         }
       },
       orderBy: {
         priority: 'asc'
       },
+    });
+  }
+
+  async findUpcomingTasks() {
+    const now = new Date();
+    return this.prisma.task.findMany({
+      where: {
+        dueDate: {
+          gt: now 
+        }
+      },
+      orderBy: [
+        { dueDate: 'asc' },
+        { priority: 'asc' }
+      ],
     });
   }
 }

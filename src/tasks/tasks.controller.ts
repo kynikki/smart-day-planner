@@ -15,6 +15,11 @@ export class TasksController {
         return this.tasksService.findTasksForToday();
     }
 
+    @Get('upcoming')
+    getUpcomingTasks() {
+        return this.tasksService.findUpcomingTasks();
+    }
+
     @Post()
     createTask(@Body() body: { title: string; priority?: number; dueDate: string }) {
         return this.tasksService.create(body);
